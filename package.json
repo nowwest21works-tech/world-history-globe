@@ -15,7 +15,7 @@
     "map:japan": "node scripts/build-japan-map.mjs"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-globe.gl": "2.38.0",
