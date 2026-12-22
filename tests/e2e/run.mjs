@@ -66,6 +66,41 @@ async function clickVisibleMarker(page, { tap = false } = {}) {
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch();
 
+// ───────────── 気候と海面 ─────────────
+for (const [name, opts] of [["PC", { viewport: { width: 1280, height: 800 } }], ["スマホ", devices["iPhone 13"]]]) {
+  const { defaultBrowserType: _, ...o } = opts;
+  const ctx = await browser.newContext(o);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await check(`気候（${name}）：開く・章を進める・出来事を開く・世界と日本へ戻る`, async () => {
+    await openGlobe(page);
+    const layers = page.waitForResponse((r) => r.url().includes("/climate/layers.webp"));
+    await page.getByTestId("mode-climate").click();
+    assert((await layers).ok(), "地図データを読み込めない");
+    assert((await yearText(page)) === "前19000年", "最初の年が違う");
+    assert((await page.getByTestId("climate-sea").innerText()).includes("低い"), "海面の表示がない");
+    for (let i = 0; i < 9; i++) await page.getByTestId("climate-next").click();
+    assert(await page.getByTestId("climate-next").isDisabled(), "最後の章で「次」が押せてしまう");
+    await page.getByTestId("strip-list").locator("button").first().click();
+    await page.getByTestId("event-detail").waitFor();
+    await page.getByTestId("mode-japan").click();
+    assert((await page.getByTestId("climate-panel").count()) === 0, "日本へ移っても気候の板が残る");
+    await page.getByTestId("mode-climate").click();
+    await page.getByTestId("play").click();
+    await page.waitForTimeout(1500);
+    assert((await yearText(page)) !== "前19000年", "再生で年が進まない");
+    await page.getByTestId("mode-world").click();
+    assert((await yearText(page)) === "前3000年", "世界に戻ると範囲の端に合うはず");
+    await page.goto(`${URL}?event=climate-doggerland`);
+    await page.getByTestId("event-detail").waitFor();
+    assert((await yearText(page)) === "前6200年", "URL から出来事を開けない");
+    assert(errors.length === 0, errors.join(" / "));
+  });
+  await ctx.close();
+}
+
 // ───────────── PC ─────────────
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });

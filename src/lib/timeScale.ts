@@ -123,6 +123,30 @@ export function japanPlayStep(year: AstroYear): number {
 
 export const JAPAN_SCALE = makeScale(JAPAN_BREAKPOINTS, JAPAN_TICKS, japanPlayStep);
 
+// ───────────── 気候と海面（地球儀に重ねるモード）：前19000年〜2025年 ─────────────
+/** 最終氷期のいちばん寒いころ（約2万1千年前）から始める */
+export const CLIMATE_MIN_YEAR: AstroYear = -18999; // 前19000年
+
+export const CLIMATE_BREAKPOINTS: ReadonlyArray<readonly [AstroYear, number]> = [
+  [CLIMATE_MIN_YEAR, 0],
+  [-9699, 0.4], // 前9700年
+  [-4999, 0.62], // 前5000年
+  [0, 0.78],
+  [1300, 0.86],
+  [MAX_YEAR, 1],
+];
+
+export const CLIMATE_TICKS: AstroYear[] = [-18999, -14999, -9999, -4999, 0, 1500, 2000];
+
+export function climatePlayStep(year: AstroYear): number {
+  if (year < -4999) return 100;
+  if (year < 0) return 50;
+  if (year < 1300) return 20;
+  return 10;
+}
+
+export const CLIMATE_SCALE = makeScale(CLIMATE_BREAKPOINTS, CLIMATE_TICKS, climatePlayStep);
+
 export const TIME_SCALES: Record<Scope, TimeScale> = { world: WORLD_SCALE, japan: JAPAN_SCALE };
 
 /** モードを切り替えたときの年：そのまま引き継ぎ、切り替え先の範囲の外なら端に合わせる */

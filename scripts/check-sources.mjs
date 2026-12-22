@@ -9,6 +9,7 @@ const PREFIX = "https://ja.wikipedia.org/wiki/";
 const FILES = [
   { name: "events.json", url: new URL("../src/data/events.json", import.meta.url) },
   { name: "events-japan.json", url: new URL("../src/data/events-japan.json", import.meta.url) },
+  { name: "events-climate.json", url: new URL("../src/data/events-climate.json", import.meta.url) },
   { name: "works.json", url: new URL("../src/data/works.json", import.meta.url) },
 ];
 const toTitle = (url) => decodeURIComponent(url.slice(PREFIX.length)).replace(/_/g, " ");

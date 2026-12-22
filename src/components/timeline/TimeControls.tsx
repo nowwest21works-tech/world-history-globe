@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 import type { AstroYear, Scope } from "@/types/event";
-import { TIME_SCALES } from "@/lib/timeScale";
+import { CLIMATE_SCALE, TIME_SCALES } from "@/lib/timeScale";
+import { CLIMATE_PHASES } from "@/lib/climate";
 import { ERA_NOTE, JAPAN_ERAS } from "@/lib/japanEras";
 import { formatYear } from "@/lib/year";
 
@@ -21,9 +22,18 @@ export interface TimeControlsProps {
   playDisabled?: boolean;
   /** 年代の目盛り（世界と日本で範囲と目盛りが違う） */
   mode?: Scope;
+  /** 「気候と海面」モード（世界の地球儀に重ねる。年代の範囲と帯が違う） */
+  climate?: boolean;
   /** 再生ボタンの並びの右端に添えるもの（スマホのマホロバ学校へ戻るリンク） */
   trailing?: ReactNode;
 }
+
+/** 「気候と海面」の章の帯 */
+const PHASE_BANDS = CLIMATE_PHASES.map((p, i) => ({
+  name: p.name,
+  from: p.from,
+  to: CLIMATE_PHASES[i + 1]?.from ?? CLIMATE_SCALE.max,
+}));
 
 /** 目盛りの年の短い表示（「前30000年」→「前3万」） */
 function tickLabel(y: AstroYear): string {
@@ -33,7 +43,8 @@ function tickLabel(y: AstroYear): string {
 
 export function TimeControls(p: TimeControlsProps) {
   const mode = p.mode ?? "world";
-  const scale = TIME_SCALES[mode];
+  const scale = p.climate ? CLIMATE_SCALE : TIME_SCALES[mode];
+  const bands = p.climate ? PHASE_BANDS : mode === "japan" ? JAPAN_ERAS : null;
   return (
     <div className="time-controls">
       <div className="play-row">
@@ -62,11 +73,11 @@ export function TimeControls(p: TimeControlsProps) {
         </label>
         {p.trailing}
       </div>
-      <div className={`slider-wrap${mode === "japan" ? " has-eras" : ""}`}>
-        {mode === "japan" && (
+      <div className={`slider-wrap${bands ? " has-eras" : ""}`}>
+        {bands && (
           // 時代区分は目安（境目には諸説ある）。薄い帯で添える
-          <div className="eras" title={ERA_NOTE} data-testid="era-bands">
-            {JAPAN_ERAS.map((e) => {
+          <div className="eras" title={p.climate ? "時代の境目は目安です" : ERA_NOTE} data-testid="era-bands">
+            {bands.map((e) => {
               const l = scale.yearToSlider(e.from);
               const r = scale.yearToSlider(e.to);
               return (

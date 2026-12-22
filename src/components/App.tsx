@@ -14,7 +14,10 @@ import {
   scopesOf,
 } from "@/data/events";
 import { CATEGORY_ORDER } from "@/lib/categories";
-import { MIN_YEAR, TIME_SCALES, carryYear } from "@/lib/timeScale";
+import { CLIMATE_SCALE, MIN_YEAR, TIME_SCALES, carryYear } from "@/lib/timeScale";
+import { CLIMATE_EVENTS, CLIMATE_ONLY_EVENTS, isClimateOnly } from "@/data/events-climate";
+import { CLIMATE_PHASES } from "@/lib/climate";
+import { ClimatePanel } from "@/components/climate/ClimatePanel";
 import { contemporaryEvents, otherContemporary } from "@/lib/visibility";
 import { crossLinks } from "@/lib/crossLinks";
 import { DEFAULT_VIEW } from "@/lib/japanMap";
@@ -43,7 +46,11 @@ import type { HistoryWork } from "@/types/work";
 import { workQuery } from "@/lib/works";
 
 const TICK_MS = 450;
-const EVENT_MAP = EVENT_BY_ID;
+const EVENT_MAP = new Map<string, HistoryEvent>([
+  ...EVENT_BY_ID,
+  ...CLIMATE_ONLY_EVENTS.map((e) => [e.id, e] as const),
+]);
+const CLIMATE_QUERY = "climate=1";
 const WORK_MAP = new Map(WORKS.map((w) => [w.id, w]));
 /** PC で詳細パネルが地図の右側を覆う幅（パネル 380px ＋ 余白） */
 const PANEL_INSET = 404;
@@ -70,7 +77,13 @@ export default function App() {
   const [mode, setMode] = useState<Scope>("world");
   const modeRef = useRef(mode);
   modeRef.current = mode;
-  const scale = TIME_SCALES[mode];
+  // ── 気候と海面（世界の地球儀に重ねる） ──
+  const [climate, setClimate] = useState(false);
+  const [climateError, setClimateError] = useState(false);
+  const onClimateState = useCallback((s: "ready" | "error") => setClimateError(s === "error"), []);
+  const scale = climate ? CLIMATE_SCALE : TIME_SCALES[mode];
+  const scaleRef = useRef(scale);
+  scaleRef.current = scale;
   const [year, setYear] = useState<AstroYear>(MIN_YEAR);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -107,7 +120,9 @@ export default function App() {
     return () => mq.removeEventListener?.("change", on);
   }, []);
 
-  const filtered = useMemo(() => EVENTS_BY_MODE[mode].filter((e) => enabled.has(e.category)), [enabled, mode]);
+  const filtered = useMemo(() => (climate ? CLIMATE_EVENTS : EVENTS_BY_MODE[mode].filter((e) => enabled.has(e.category))),
+    [enabled, mode, climate],
+  );
   const contemporary = useMemo(() => contemporaryEvents(filtered, year), [filtered, year]);
   // 「同じころ、世界では？／日本では？」：もう一方のモードにだけある出来事
   const otherFiltered = useMemo(() => OTHER_ONLY_BY_MODE[mode].filter((e) => enabled.has(e.category)), [enabled, mode]);
@@ -168,7 +183,7 @@ export default function App() {
     if (!playing) return;
     const timer = setInterval(() => {
       const prev = yearRef.current;
-      const next = TIME_SCALES[modeRef.current].nextYear(prev);
+      const next = scaleRef.current.nextYear(prev);
       setYear(next);
       const crossed = filteredRef.current
         .filter((e) => e.featured && e.start.year > prev && e.start.year <= next)
@@ -177,7 +192,7 @@ export default function App() {
         setSelectedId(crossed.id);
         if (followRef.current) flyToEvent(crossed);
       }
-      if (next >= TIME_SCALES[modeRef.current].max) setPlaying(false);
+      if (next >= scaleRef.current.max) setPlaying(false);
     }, TICK_MS / speed);
     return () => clearInterval(timer);
   }, [playing, speed, flyToEvent]);
@@ -205,6 +220,7 @@ export default function App() {
       // ステップごとに地球儀と日本地図を切り替える（導入は最初のステップ、まとめは最後のステップのモード）
       const m = positionMode(t, p);
       setMode(m);
+      setClimate(false);
       if (p >= 0 && p < n) {
         const step = t.steps[p]!;
         const e = EVENT_MAP.get(step.eventId)!;
@@ -259,6 +275,7 @@ export default function App() {
       setTourDetail(false);
       setPlaying(false);
       setMode(m);
+      setClimate(false);
       setYear(carryYear(e.start.year, m));
       setSelectedId(e.id);
       setActiveWorkId(w.id);
@@ -293,15 +310,16 @@ export default function App() {
    */
   const switchMode = useCallback(
     (to: Scope) => {
-      if (to === modeRef.current) return;
+      if (to === modeRef.current && !climate) return;
       if (tour) {
         setTour(null);
         setTourDetail(false);
       }
       setPlaying(false);
       setMode(to);
+      setClimate(false);
       setYear((y) => carryYear(y, to));
-      const keep = selected && inScope(selected, to) ? selected : null;
+      const keep = selected && !isClimateOnly(selected.id) && inScope(selected, to) ? selected : null;
       if (keep) flyToEvent(keep);
       else {
         setSelectedId(null);
@@ -310,7 +328,7 @@ export default function App() {
       const w = activeWorkId && keep ? WORK_MAP.get(activeWorkId) : undefined;
       replaceUrl(buildQuery(to, w ? workQuery(w) : ""));
     },
-    [tour, selected, activeWorkId, flyToEvent, flyHome],
+    [tour, climate, selected, activeWorkId, flyToEvent, flyHome],
   );
 
   /**
@@ -322,6 +340,7 @@ export default function App() {
       const e = EVENT_MAP.get(id);
       if (!e) return;
       const to = inScope(e, modeRef.current) ? otherMode(modeRef.current) : homeMode(e);
+      setClimate(false);
       setTour(null);
       setTourDetail(false);
       setPlaying(false);
@@ -334,9 +353,44 @@ export default function App() {
     [flyToEvent],
   );
 
+  // ── 気候と海面 ──
+  /** 章を開く：その年へ移り、見どころにカメラを向ける */
+  const goPhase = useCallback((i: number) => {
+    const p = CLIMATE_PHASES[i];
+    if (!p) return;
+    setPlaying(false);
+    setSelectedId(null);
+    setYear(p.jump);
+    flyKey.current += 1;
+    setFlyTo({ ...p.camera, key: flyKey.current });
+  }, []);
+
+  const openClimate = useCallback(() => {
+    setTour(null);
+    setTourDetail(false);
+    setActiveWorkId(null);
+    setView("globe");
+    setMode("world");
+    setClimate(true);
+    goPhase(0);
+    replaceUrl(buildQuery("world", CLIMATE_QUERY));
+  }, [goPhase]);
+
   // URL から直接開始（?tour=paper&step=3 ／ ?work=kingdom-hara ／ ?event=<id> ／ ?year=1989。
   // ?mode=japan と組み合わせられる。複数あれば ツアー → 作品 → イベント → 年 の順に優先）
   useEffect(() => {
+    // ?climate=1 … 気候と海面モード（?event= と組み合わせると、その出来事を開く）
+    const params = new URLSearchParams(window.location.search);
+    const climateEvent = CLIMATE_EVENTS.find((e) => e.id === params.get("event"));
+    if (params.get("climate") === "1" || (climateEvent && isClimateOnly(climateEvent.id))) {
+      openClimate();
+      if (climateEvent) {
+        setYear(climateEvent.start.year);
+        setSelectedId(climateEvent.id);
+        flyToEvent(climateEvent);
+      }
+      return;
+    }
     const q = parseStartQuery(window.location.search, { tours: TOURS, works: WORKS, events: EVENT_MAP });
     if (q.kind === "tour") {
       startTour(q.tour, q.position);
@@ -372,7 +426,7 @@ export default function App() {
       return;
     }
     setYear(TIME_SCALES[m].min);
-  }, [startTour, startWork, flyToEvent]); // いずれも依存のない useCallback なので、実質的に初回だけ動く
+  }, [startTour, startWork, flyToEvent, openClimate]); // いずれも依存のない useCallback なので、実質的に初回だけ動く
 
   // キーボード：← → で前後、Esc で抜ける（スライダーなど入力中は除く）
   useEffect(() => {
@@ -429,8 +483,8 @@ export default function App() {
             <button
               key={m}
               type="button"
-              className={`mode-btn${mode === m ? " is-on" : ""}`}
-              aria-pressed={mode === m}
+              className={`mode-btn${mode === m && !climate ? " is-on" : ""}`}
+              aria-pressed={mode === m && !climate}
               onClick={() => switchMode(m)}
               data-testid={`mode-${m}`}
               title={m === "world" ? "世界（3D地球儀）" : "日本（日本周辺の地図）"}
@@ -439,12 +493,23 @@ export default function App() {
               <span className="mode-label">{MODE_LABEL[m]}</span>
             </button>
           ))}
+          <button
+            type="button"
+            className={`mode-btn is-climate${climate ? " is-on" : ""}`}
+            aria-pressed={climate}
+            onClick={() => !climate && openClimate()}
+            data-testid="mode-climate"
+            title="気候と海面（約2万1千年前から）"
+          >
+            <span aria-hidden="true">🌊</span>
+            <span className="mode-label">気候</span>
+          </button>
         </div>
   );
 
   return (
     <div
-      className={`app mode-${mode}${showTourPanel || showDetail ? " has-detail" : ""}${tour ? " in-tour" : ""}`}
+      className={`app mode-${mode}${climate ? " is-climate" : ""}${showTourPanel || showDetail ? " has-detail" : ""}${tour ? " in-tour" : ""}`}
       data-mode={mode}
     >
       <PreviewBanner />
@@ -505,8 +570,14 @@ export default function App() {
               onSelect={select}
               onUserInteract={onUserInteract}
               arcs={arcs}
+              climateYear={climate ? year : null}
+              onClimateState={onClimateState}
             />
-            <CategoryLegend enabled={enabled} onToggle={toggleCategory} showAll={showAll} onShowAll={setShowAll} />
+            {climate ? (
+              <ClimatePanel year={year} onPhase={goPhase} loadError={climateError} />
+            ) : (
+              <CategoryLegend enabled={enabled} onToggle={toggleCategory} showAll={showAll} onShowAll={setShowAll} />
+            )}
           </>
         )}
         {showJapanMap && (
@@ -581,6 +652,7 @@ export default function App() {
         />
         <TimeControls
           mode={mode}
+          climate={climate}
           year={year}
           playing={playing}
           speed={speed}
@@ -596,7 +668,9 @@ export default function App() {
           収録データはすべて<strong>未検証</strong>です（人間による史実・出典の確認前）。出典はリンクのみで、本文は独自に作成しています。
           {mode === "japan"
             ? "地図：Natural Earth（パブリックドメイン）。現代の国境・県境は表示していません。時代区分の境目は目安です。"
-            : "地球画像：NASA Blue Marble（three-globe 同梱）。現代の国境線は表示していません。"}
+            : climate
+              ? "海岸線は、いまの海底の深さから推定したものです。氷床と緑のサハラは模式図です。地球画像：NASA Blue Marble。"
+              : "地球画像：NASA Blue Marble（three-globe 同梱）。現代の国境線は表示していません。"}
         </p>
       </footer>
       {tourMenuOpen && <TourMenu tours={TOURS} onStart={(t) => startTour(t)} onClose={() => setTourMenuOpen(false)} />}

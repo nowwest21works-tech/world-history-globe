@@ -1,0 +1,651 @@
+[
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-ice-sheets",
+    "title": "北アメリカを覆う巨大な氷床",
+    "category": "culture",
+    "start": {
+      "year": -18999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -9699,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 50,
+      "lng": -88,
+      "placeName": "ローレンタイド氷床（代表点：五大湖の北）",
+      "precision": "region"
+    },
+    "summary": "北アメリカの北半分は、厚い氷の大地だった。氷の南の端は五大湖のあたりまで届いた。海の水が氷として陸にとどまったため、世界の海面は大きく下がった。",
+    "historicalNote": "氷がもっとも広がった時期は地域ごとにずれる。地図の氷床は、おおよその範囲を示す模式図。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「最終氷期」",
+        "url": "https://ja.wikipedia.org/wiki/%E6%9C%80%E7%B5%82%E6%B0%B7%E6%9C%9F",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「氷床」",
+        "url": "https://ja.wikipedia.org/wiki/%E6%B0%B7%E5%BA%8A",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-malta",
+    "title": "氷期のシベリアに暮らす人びと",
+    "category": "culture",
+    "start": {
+      "year": -18999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -13049,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 52.85,
+      "lng": 103.55,
+      "placeName": "マリタ遺跡（ロシア・イルクーツク州）",
+      "precision": "city"
+    },
+    "summary": "いちばん寒い時代の前後にも、シベリアの内陸で人が暮らしていた。大型動物の骨やトナカイの角を使った住まいを作り、マンモスの牙に彫刻をほどこした。氷期の人類は、赤道の近くだけにいたわけではない。",
+    "historicalNote": "マリタ遺跡で見つかった少年は約2万4千年前のもので、この文化は約1万5千年前まで続いたとされる。地図では、このモードの始まりの年に置いた。寒さがもっとも厳しい時期に人が続けて住んでいたかは、地域ごとに検討が続く。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「マルタ・ビュレット文化」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%82%BF%E3%83%BB%E3%83%93%E3%83%A5%E3%83%AC%E3%83%83%E3%83%88%E6%96%87%E5%8C%96",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-sundaland",
+    "title": "東南アジアに広がる陸地スンダランド",
+    "category": "exchange",
+    "start": {
+      "year": -18999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -5999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 2.5,
+      "lng": 107.5,
+      "placeName": "スンダランド（現在の南シナ海南部）",
+      "precision": "region"
+    },
+    "summary": "マレー半島、スマトラ島、ジャワ島、ボルネオ島は、広い平野でひと続きだった。氷が融けると平野は少しずつ海に沈み、いまの島々が残った。",
+    "historicalNote": "水没した時期には幅がある。オーストラリア側の陸地とは氷期にも海で隔てられていた。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「スンダランド」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%B3%E3%83%80%E3%83%A9%E3%83%B3%E3%83%89",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「ウォレス線」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A9%E3%83%AC%E3%82%B9%E7%B7%9A",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 2,
+    "featured": true,
+    "verified": false,
+    "id": "climate-japan-ice-age",
+    "title": "大陸とつながる北海道",
+    "category": "exchange",
+    "start": {
+      "year": -18999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -9999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 45.9,
+      "lng": 142,
+      "placeName": "宗谷海峡付近",
+      "precision": "region"
+    },
+    "summary": "海面が下がり、北海道はサハリン（樺太）を通じて大陸と陸続きになった。瀬戸内海や東京湾も、ほとんどが陸だった。",
+    "historicalNote": "津軽海峡と対馬海峡は、細い海として残っていた可能性が高い。日本列島全体が大陸と地続きだったとは限らない。",
+    "relatedEventIds": [
+      "jp-iwajuku"
+    ],
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「最終氷期」",
+        "url": "https://ja.wikipedia.org/wiki/%E6%9C%80%E7%B5%82%E6%B0%B7%E6%9C%9F",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-beringia",
+    "title": "ベーリング陸橋とアメリカへの道",
+    "category": "exchange",
+    "start": {
+      "year": -15999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -10999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 65.8,
+      "lng": -169,
+      "placeName": "ベーリング海峡",
+      "precision": "region"
+    },
+    "summary": "アジアと北アメリカの間には、広い陸地があった。シベリアにいた人びとの一部がここを通り、氷を避けながら太平洋の沿岸などを南へ進んだと考えられている。",
+    "historicalNote": "渡った時期と道筋には諸説ある。もっと早くからアメリカに人がいたとする研究もあり、年代は代表的な説の一つ。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「ベーリング地峡」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%99%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E5%9C%B0%E5%B3%A1",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「アメリカ大陸の発見」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E5%A4%A7%E9%99%B8%E3%81%AE%E7%99%BA%E8%A6%8B",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-younger-dryas",
+    "title": "急に戻った寒さ（ヤンガードリアス）",
+    "category": "economy",
+    "start": {
+      "year": -10899,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -9699,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 35.87,
+      "lng": 38.4,
+      "placeName": "テル・アブ・フレイラ（現シリア）",
+      "precision": "city"
+    },
+    "summary": "暖かくなりかけた地球に、千年あまり寒さが戻った。西アジアでは乾燥が進み、野生の穀物が減ったとみられる。人びとが自分で植物を育てはじめるきっかけになった、という説がある。",
+    "historicalNote": "寒冷化の原因には、北アメリカの氷が融けた水が海へ流れこんだとする説などがある。農耕との関係は確定していない。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「ナトゥーフ文化」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%83%88%E3%82%A5%E3%83%BC%E3%83%95%E6%96%87%E5%8C%96",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「ダンスガード・オシュガーサイクル」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B9%E3%82%AC%E3%83%BC%E3%83%89%E3%83%BB%E3%82%AA%E3%82%B7%E3%83%A5%E3%82%AC%E3%83%BC%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-gobekli-tepe",
+    "title": "狩猟採集民が築いた石の建造物",
+    "category": "religion",
+    "start": {
+      "year": -9499,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -7999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 37.223,
+      "lng": 38.922,
+      "placeName": "ギョベクリ・テペ（トルコ）",
+      "precision": "exact"
+    },
+    "summary": "気候が落ち着きはじめたころ、アナトリアの丘に、動物を彫った大きな石柱が並ぶ建物が造られた。築いたのは、農耕が広まる前の人びとだった。",
+    "historicalNote": "神殿とする見方が知られるが、用途は定まっていない。農耕が先か、人の集まりが先かという議論のきっかけになった遺跡。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「ギョベクリ・テペ」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%AE%E3%83%A7%E3%83%99%E3%82%AF%E3%83%AA%E3%83%BB%E3%83%86%E3%83%9A",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-fertile-crescent",
+    "title": "西アジアで農耕がはじまる",
+    "category": "economy",
+    "start": {
+      "year": -8499,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 31.87,
+      "lng": 35.44,
+      "placeName": "エリコ（ヨルダン川西岸）",
+      "precision": "city"
+    },
+    "summary": "氷期が終わって気候が安定すると、西アジアの「肥沃な三日月地帯」で麦の栽培や家畜の飼育が進んだ。人は一つの土地に長く住み、食べ物をたくわえるようになった。",
+    "historicalNote": "農耕は一度に始まったのではなく、長い時間をかけて広がった。始まりの年代と場所には諸説ある。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「新石器時代」",
+        "url": "https://ja.wikipedia.org/wiki/%E6%96%B0%E7%9F%B3%E5%99%A8%E6%99%82%E4%BB%A3",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「農耕」",
+        "url": "https://ja.wikipedia.org/wiki/%E8%BE%B2%E8%80%95",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 2,
+    "featured": true,
+    "verified": false,
+    "id": "climate-yangtze-rice",
+    "title": "長江流域の稲作",
+    "category": "economy",
+    "start": {
+      "year": -7999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 29.96,
+      "lng": 121.35,
+      "placeName": "長江下流域（代表点：河姆渡遺跡）",
+      "precision": "region"
+    },
+    "summary": "暖かく雨の多い長江の流域では、稲の栽培が育っていった。西アジアの麦とは別の場所で、別の植物から農耕が始まったことになる。",
+    "historicalNote": "約1万年前から始まったとされる。代表点の河姆渡遺跡そのものは前5000年頃の遺跡で、年代が異なる。",
+    "relatedEventIds": [
+      "jp-rice-farming"
+    ],
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「農耕」",
+        "url": "https://ja.wikipedia.org/wiki/%E8%BE%B2%E8%80%95",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「河姆渡文化」",
+        "url": "https://ja.wikipedia.org/wiki/%E6%B2%B3%E5%A7%86%E6%B8%A1%E6%96%87%E5%8C%96",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-green-sahara",
+    "title": "緑のサハラに暮らす人びと",
+    "category": "culture",
+    "start": {
+      "year": -7999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -3499,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 25.5,
+      "lng": 9,
+      "placeName": "タッシリ・ナジェール（アルジェリア）",
+      "precision": "region"
+    },
+    "summary": "いまは砂漠のサハラに、草原と水辺が広がっていた。岩絵には、ゾウやキリン、ワニ、牛の群れ、狩りや踊りをする人びとが描かれている。",
+    "historicalNote": "雨が増えたおもな原因は、地球の自転軸や公転のゆっくりした変化と考えられている。岩絵の年代には幅がある。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「タッシリ・ナジェール」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%83%83%E3%82%B7%E3%83%AA%E3%83%BB%E3%83%8A%E3%82%B8%E3%82%A7%E3%83%BC%E3%83%AB",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「サハラ砂漠」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%8F%E3%83%A9%E7%A0%82%E6%BC%A0",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-doggerland",
+    "title": "北海に沈んだ平野ドッガーランド",
+    "category": "exchange",
+    "start": {
+      "year": -6199,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -4999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 54.6,
+      "lng": 2.5,
+      "placeName": "ドッガーバンク（北海）",
+      "precision": "region"
+    },
+    "summary": "ブリテン島とヨーロッパ大陸の間には、狩りや漁をして暮らす人びとの平野があった。海面の上昇で土地は狭まり、前6200年頃にはノルウェー沖の海底地すべりによる大津波も襲った。",
+    "historicalNote": "いつ完全に沈んだか、津波がどこまで決定的だったかには諸説がある。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「ドッガーランド」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%83%E3%82%AC%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「ストレッガ海底地すべり」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%88%E3%83%AC%E3%83%83%E3%82%AC%E6%B5%B7%E5%BA%95%E5%9C%B0%E3%81%99%E3%81%B9%E3%82%8A",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-jomon-transgression",
+    "title": "縄文海進：関東の奥まで入りこむ海",
+    "category": "culture",
+    "start": {
+      "year": -4549,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 35.99,
+      "lng": 139.65,
+      "placeName": "奥東京湾（代表点：埼玉県蓮田市付近）",
+      "precision": "region"
+    },
+    "summary": "日本では、海がいまの内陸まで入りこんだ。関東では埼玉県のあたりまで湾がのび、岸辺の人びとが食べた貝の殻が貝塚として残っている。",
+    "historicalNote": "海面の高さは地域によって違い、いまより2〜3m、または4〜5m高かったなどの推定がある。氷や海水の重みで地盤が上下した影響が大きい。この地図の海面は世界平均なので、この入り江は描かれない。",
+    "relatedEventIds": [
+      "jp-sannai-maruyama"
+    ],
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「縄文海進」",
+        "url": "https://ja.wikipedia.org/wiki/%E7%B8%84%E6%96%87%E6%B5%B7%E9%80%B2",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「埼玉県の貝塚の一覧」",
+        "url": "https://ja.wikipedia.org/wiki/%E5%9F%BC%E7%8E%89%E7%9C%8C%E3%81%AE%E8%B2%9D%E5%A1%9A%E3%81%AE%E4%B8%80%E8%A6%A7",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-sahara-drying",
+    "title": "乾くサハラ、ナイルに集まる人びと",
+    "category": "exchange",
+    "start": {
+      "year": -3499,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -2999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 25.1,
+      "lng": 32.78,
+      "placeName": "ナイル川流域（エジプト南部）",
+      "precision": "region"
+    },
+    "summary": "サハラの雨が減り、草原は砂漠へ変わっていった。水のあるナイル川の流域が、暮らしの中心になっていく。やがてこの谷に、エジプトの王朝が生まれる。",
+    "historicalNote": "乾燥化は場所によって早さが違い、数千年かけて進んだ。乾燥が王朝の成立にどこまで影響したかには諸説ある。",
+    "relatedEventIds": [
+      "egypt-unification"
+    ],
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「エジプト先王朝時代」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%82%B8%E3%83%97%E3%83%88%E5%85%88%E7%8E%8B%E6%9C%9D%E6%99%82%E4%BB%A3",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「サハラ交易」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%8F%E3%83%A9%E4%BA%A4%E6%98%93",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-akkad-drought",
+    "title": "大干ばつとアッカド帝国の衰え",
+    "category": "politics",
+    "start": {
+      "year": -2199,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 36.957,
+      "lng": 41.505,
+      "placeName": "テル・レイラン（現シリア）",
+      "precision": "exact"
+    },
+    "summary": "メソポタミア北部の大きな町で、激しい乾燥の跡が見つかっている。町は捨てられ、同じころにアッカド帝国も力を失った。気候の変化が国を揺さぶった、古い例の一つとされる。",
+    "historicalNote": "干ばつだけで帝国が滅んだとは言えない。外からの侵入や国内の反乱も原因に挙げられ、議論が続いている。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「テル・レイラン」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%83%AB%E3%83%BB%E3%83%AC%E3%82%A4%E3%83%A9%E3%83%B3",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「アッカド帝国」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%83%E3%82%AB%E3%83%89%E5%B8%9D%E5%9B%BD",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-536-winter",
+    "title": "太陽がかすんだ536年",
+    "category": "economy",
+    "start": {
+      "year": 536,
+      "uncertainty": {
+        "kind": "exact"
+      }
+    },
+    "end": {
+      "year": 550,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 41.01,
+      "lng": 28.98,
+      "placeName": "コンスタンティノープル（現イスタンブール）",
+      "precision": "city"
+    },
+    "summary": "大きな火山噴火のちりが空を覆い、北半球の各地で日ざしが弱まった。冷夏と不作が続き、東ローマの歴史家も異様な空を書き残している。",
+    "historicalNote": "噴火した火山は特定されていない。地点は記録が残る都市。疫病の流行や国の動揺との関係は、気候だけでは説明できない。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「536年の火山の冬」",
+        "url": "https://ja.wikipedia.org/wiki/536%E5%B9%B4%E3%81%AE%E7%81%AB%E5%B1%B1%E3%81%AE%E5%86%AC",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-norse-greenland",
+    "title": "グリーンランドのノース人の村",
+    "category": "exchange",
+    "start": {
+      "year": 985,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": 1450,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 61.15,
+      "lng": -45.51,
+      "placeName": "東入植地（グリーンランド南西部）",
+      "precision": "region"
+    },
+    "summary": "北大西洋が比較的暖かかったころ、アイスランドの人びとがグリーンランドへ移り、牧畜の村を作った。村は数百年続いたが、15世紀ごろまでに姿を消した。",
+    "historicalNote": "消えた理由は寒冷化だけでなく、セイウチの牙の取引が減ったことなど、社会や経済の事情も重なったと考えられている。",
+    "relatedEventIds": [
+      "little-ice-age"
+    ],
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「東入植地」",
+        "url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%85%A5%E6%A4%8D%E5%9C%B0",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「グリーンランドの歴史」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%A9%E3%83%B3%E3%83%89%E3%81%AE%E6%AD%B4%E5%8F%B2",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  },
+  {
+    "importance": 3,
+    "featured": true,
+    "verified": false,
+    "id": "climate-tuvalu",
+    "title": "海面上昇に向き合う島国",
+    "category": "politics",
+    "start": {
+      "year": 2000,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": 2025,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": -8.52,
+      "lng": 179.2,
+      "placeName": "ツバル（フナフティ環礁）",
+      "precision": "city"
+    },
+    "summary": "いちばん高い所でも海抜5mに満たない島国ツバルは、海面上昇の影響を強く受ける国として世界の注目を集めた。2万年前の人びとと違い、いまの海面の変化には人の活動が関わっている。",
+    "historicalNote": "波が運ぶ砂などで面積が増えた島もあり、単純に沈んでいるわけではない。浸水には地域ごとの原因も関わる。",
+    "relatedEventIds": [
+      "paris-agreement"
+    ],
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「ツバル」",
+        "url": "https://ja.wikipedia.org/wiki/%E3%83%84%E3%83%90%E3%83%AB",
+        "accessedAt": "2026-12-22"
+      }
+    ]
+  }
+]

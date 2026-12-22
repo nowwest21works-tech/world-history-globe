@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Globe, { type GlobeMethods } from "react-globe.gl";
-import type { HistoryEvent } from "@/types/event";
+import type { AstroYear, HistoryEvent } from "@/types/event";
 import { CATEGORIES } from "@/lib/categories";
 import { formatSpan } from "@/lib/year";
 import { assetPath } from "@/lib/assetPath";
 import type { TourArcView } from "@/lib/tours";
 import { groupNearby } from "@/lib/markerGroups";
 import { CategoryIcon } from "@/components/legend/CategoryIcon";
+import { createGlobeMaterial } from "@/components/climate/globeMaterial";
 import { useElementSize } from "./useElementSize";
 
 export interface FlyTarget {
@@ -33,6 +34,9 @@ export interface GlobeViewProps {
   onUserInteract: () => void;
   /** 学習ツアー（つながり型）の弧 */
   arcs?: TourArcView[];
+  /** 「気候と海面」モードの年。null なら通常の地球 */
+  climateYear?: AstroYear | null;
+  onClimateState?: (s: "ready" | "error") => void;
 }
 
 /** 地球上のマーカー。ほぼ同じ地点のイベントは1つにまとめる（events[0] が代表） */
@@ -99,6 +103,8 @@ export default function GlobeView({
   onSelect,
   onUserInteract,
   arcs = [],
+  climateYear = null,
+  onClimateState,
 }: GlobeViewProps) {
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const [boxRef, size] = useElementSize<HTMLDivElement>();
@@ -119,6 +125,12 @@ export default function GlobeView({
     [boxRef],
   );
   onInteractRef.current = onUserInteract;
+
+  // 地球の材質は一度だけ作り、「気候と海面」の表示は値の切り替えだけで行う
+  const [earth] = useState(createGlobeMaterial);
+  const onClimateStateRef = useRef(onClimateState);
+  onClimateStateRef.current = onClimateState;
+  useEffect(() => earth.setYear(climateYear, (s) => onClimateStateRef.current?.(s)), [earth, climateYear]);
 
   const [picker, setPicker] = useState<Picker | null>(null);
 
@@ -291,6 +303,7 @@ export default function GlobeView({
           width={size.width}
           height={size.height}
           backgroundColor="rgba(0,0,0,0)"
+          globeMaterial={earth.material}
           globeImageUrl={assetPath("/textures/earth-blue-marble.jpg")}
           showAtmosphere
           atmosphereColor="#8ab4ff"
