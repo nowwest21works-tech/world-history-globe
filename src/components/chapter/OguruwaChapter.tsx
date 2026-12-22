@@ -68,7 +68,7 @@ export default function OguruwaChapter({ onClose }: { onClose: () => void }) {
     const from = seaRef.current;
     const t0 = performance.now();
     const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / ms);
+      const p = Math.min(1, Math.max(0, (t - t0) / ms));
       setSea(from + (to - from) * p);
       if (p < 1) anim.current = requestAnimationFrame(step);
     };

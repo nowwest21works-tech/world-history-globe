@@ -8,7 +8,8 @@ import { CategoryIcon } from "@/components/legend/CategoryIcon";
 import { worksByEventId } from "@/data/works";
 
 const ERAS: { label: string; from: number; to: number }[] = [
-  { label: "前3000年〜前501年", from: -Infinity, to: -501 },
+  { label: "前3000年より前", from: -Infinity, to: -3001 },
+  { label: "前3000年〜前501年", from: -3000, to: -501 },
   { label: "前500年〜前1年", from: -500, to: 0 },
   { label: "1年〜1000年", from: 1, to: 1000 },
   { label: "1001年〜1500年", from: 1001, to: 1500 },
