@@ -109,7 +109,7 @@ for (const [name, opts] of [["PC", { viewport: { width: 1280, height: 800 } }], 
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await check(`特集（${name}）：日本地図から開き、5場面を進んで閉じる`, async () => {
+  await check(`特集（${name}）：日本地図から開き、6場面を進んで閉じる`, async () => {
     await page.goto(URL);
     await page.getByTestId("mode-japan").click();
     await page.getByTestId("chapter-open").click();
@@ -126,6 +126,11 @@ for (const [name, opts] of [["PC", { viewport: { width: 1280, height: 800 } }], 
     await page.getByTestId("chapter-next").click();
     await page.getByTestId("chapter-town").selectOption({ label: "緑区" });
     assert((await page.getByTestId("chapter-share").innerText()).includes("緑区"), "町の割合が出ない");
+    await page.getByTestId("chapter-next").click();
+    await page.locator('[data-testid="chapter-map"][data-state="ready"] canvas[aria-label="愛知県の海沿いの地図"]').waitFor();
+    await page.getByTestId("chapter-site").selectOption({ label: "吉胡貝塚" });
+    assert((await page.getByTestId("chapter-near").innerText()).includes("シェルマよしご"), "愛知の貝塚の説明が出ない");
+    await page.getByRole("button", { name: "入海貝塚（東浦町）" }).waitFor({ state: "attached" });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert(over <= 0, `横にはみ出している（${over}px）`);
     await page.getByRole("button", { name: "特集を閉じる" }).click();

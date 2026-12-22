@@ -597,6 +597,18 @@ a { color: var(--accent); }
 .ch-mound.is-left span { left: auto; right: 36px; }
 .ch-mound.is-call i { animation: ch-call 1.6s ease-out infinite; }
 @keyframes ch-call { from { box-shadow: 0 0 0 0 rgba(184, 65, 47, 0.8); } to { box-shadow: 0 0 0 22px rgba(184, 65, 47, 0); } }
+.ch-mound.is-small { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+.ch-mound.is-small i { inset: 10px; border-width: 3px; }
+.ch-mound.is-small.is-on { z-index: 2; }
+.ch-mound.is-small.is-on i { inset: 6px; }
+.ch-mound.is-small span { left: 30px; top: 7px; font-size: 12px; }
+.ch-mound.is-small.is-left span { left: auto; right: 30px; }
+.ch-mound.is-small:not(.is-on) span { background: rgba(255, 255, 255, 0.86); color: #7a2618; }
+.ch-key i { flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid #b8412f; }
+.ch-mound.is-rough:not(.is-on) i, .ch-key .is-rough { background: rgba(184, 65, 47, 0.22); border-width: 2px; }
+.ch-mound.is-yayoi i, .ch-key .is-yayoi { border-color: #5a3f8f; border-radius: 4px; }
+.ch-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 13px; }
+.ch-key li { display: flex; align-items: center; gap: 6px; }
 .ch-card { overflow-y: auto; padding: 18px 20px; font-size: 16px; line-height: 1.75; }
 .ch-card h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; outline: none; text-wrap: balance; }
 .ch-card p { margin: 0 0 10px; }

@@ -10,7 +10,10 @@ export type Highlight = "none" | "low" | "made" | "all";
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function ChapterMap({ cam, camKey, sea, highlight, children }: {
+export function ChapterMap({ cam, camKey, sea, highlight, src: url = "/chapter/oguruwa.webp", label = "名古屋と濃尾平野の地図", children }: {
+  /** 地図画像。どれも MAP_W × MAP_H。切り替えるときは key を変えて作り直す */
+  src?: string;
+  label?: string;
   cam: Cam;
   camKey: string;
   sea: number;
@@ -41,9 +44,9 @@ export function ChapterMap({ cam, camKey, sea, highlight, children }: {
       setState("ready");
     };
     img.onerror = () => !off && setState("error");
-    img.src = assetPath("/chapter/oguruwa.webp");
+    img.src = assetPath(url);
     return () => { off = true; };
-  }, []);
+  }, [url]);
 
   const level = Math.round(sea * 20) / 20;
   const buf = useRef<ImageData | null>(null);
@@ -81,7 +84,7 @@ export function ChapterMap({ cam, camKey, sea, highlight, children }: {
   const at = (x: number, y: number) => ({ left: x * px - cx + w / 2, top: y * py - cy + h / 2 });
   const zoom = (k: number) => {
     cancelAnimationFrame(raf.current);
-    setView((v) => ({ ...v, x: cx / px, y: cy / py, span: clamp(v.span * k, 0.08, 1) }));
+    setView((v) => ({ ...v, x: cx / px, y: cy / py, span: clamp(v.span * k, 0.05, 1) }));
   };
   const drag = useRef<{ x: number; y: number } | null>(null);
   const o = at(0, 0);
@@ -114,7 +117,7 @@ export function ChapterMap({ cam, camKey, sea, highlight, children }: {
         height={MAP_H}
         style={{ width: px, height: py, transform: `translate(${o.left}px, ${o.top}px)` }}
         role="img"
-        aria-label="名古屋と濃尾平野の地図"
+        aria-label={label}
       />
       {w > 0 && state === "ready" && children(at, w)}
       {state !== "ready" && (

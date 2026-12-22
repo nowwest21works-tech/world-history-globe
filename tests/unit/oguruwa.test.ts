@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOUNDS, TOWNS, paint, toMap } from "@/lib/oguruwa";
+import { AICHI, BASIS, toWide } from "@/lib/mounds";
 
 describe("第1章 波の音が届いた貝塚", () => {
   it("貝塚と町は地図の中にあり、割合が正しい範囲にある", () => {
@@ -20,5 +21,15 @@ describe("第1章 波の音が届いた貝塚", () => {
     expect([...out.slice(0, 3)]).toEqual([22, 78, 118]);
     expect([...out.slice(4, 7)]).toEqual([52, 128, 164]);
     expect(out[8]).toBeGreaterThan(200);
+  });
+  it("近くの貝塚：地図の中にあり、位置の根拠・出典があり、目あての場所には現地の説明がある", () => {
+    expect(new Set(AICHI.map((m) => m.id)).size).toBe(AICHI.length);
+    for (const m of AICHI) {
+      const p = toWide(m.lng, m.lat);
+      expect(p.x > 0 && p.x < 1 && p.y > 0 && p.y < 1, m.name).toBe(true);
+      expect(BASIS[m.basis], m.name).toBeTruthy();
+      expect(m.src.url, m.name).toMatch(/^https:\/\//);
+      if (m.go) expect(m.visit, m.name).toBeTruthy();
+    }
   });
 });
