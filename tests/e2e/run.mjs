@@ -101,6 +101,42 @@ for (const [name, opts] of [["PC", { viewport: { width: 1280, height: 800 } }], 
   await ctx.close();
 }
 
+// ───────────── 特集 第1章 ─────────────
+for (const [name, opts] of [["PC", { viewport: { width: 1280, height: 800 } }], ["スマホ", devices["iPhone 13"]]]) {
+  const { defaultBrowserType: _, ...o } = opts;
+  const ctx = await browser.newContext(o);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await check(`特集（${name}）：日本地図から開き、5場面を進んで閉じる`, async () => {
+    await page.goto(URL);
+    await page.getByTestId("mode-japan").click();
+    await page.getByTestId("chapter-open").click();
+    await page.locator('[data-testid="chapter-map"][data-state="ready"]').waitFor();
+    await page.getByRole("button", { name: "貝殻の山をのぞく" }).click();
+    await page.getByTestId("chapter-next").click();
+    await page.waitForFunction(() => Number(document.querySelector('[data-testid="chapter-sea"]').value) === 2.5, null, { timeout: 15000 });
+    await page.getByTestId("chapter-next").click();
+    await page.getByRole("button", { name: "上ノ山貝塚" }).click();
+    assert((await page.getByTestId("chapter-mound").innerText()).includes("緑区"), "貝塚の説明が変わらない");
+    await page.getByTestId("chapter-next").click();
+    await page.getByRole("button", { name: "人が広げる" }).click();
+    assert((await page.getByTestId("chapter-push").innerText()).includes("江戸時代"), "干拓の説明が出ない");
+    await page.getByTestId("chapter-next").click();
+    await page.getByTestId("chapter-town").selectOption({ label: "緑区" });
+    assert((await page.getByTestId("chapter-share").innerText()).includes("緑区"), "町の割合が出ない");
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert(over <= 0, `横にはみ出している（${over}px）`);
+    await page.getByRole("button", { name: "特集を閉じる" }).click();
+    assert((await page.getByTestId("chapter").count()) === 0, "閉じられない");
+    await page.goto(`${URL}?chapter=oguruwa`);
+    await page.getByTestId("chapter").waitFor();
+    assert(errors.length === 0, errors.join(" / "));
+  });
+  await ctx.close();
+}
+
 // ───────────── PC ─────────────
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });

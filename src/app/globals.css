@@ -571,3 +571,68 @@ a { color: var(--accent); }
   .chrono-date { grid-row: auto; }
   .credit { font-size: 10px; }
 }
+
+/* ── 特集の章「波の音が届いた貝塚」 ── */
+.chapter-entry {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3; text-align: left; cursor: pointer;
+  padding: 8px 14px; border-radius: 12px; border: 1px solid #6fb3cf; background: #0f3550; color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+}
+.chapter-entry small { display: block; font-size: 11px; font-weight: 400; color: #a9d6ea; }
+.detail-chapter { display: block; width: 100%; min-height: 44px; margin: 10px 0; border-color: #6fb3cf; color: #cdeaf7; }
+.chapter { position: fixed; inset: 0; z-index: 60; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 380px; background: #0b2233; color: #f2ede2; }
+.ch-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #24465c; }
+.ch-head p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.ch-head span { font-size: 12px; color: #a9d6ea; }
+.ch-head strong { font-size: 18px; }
+.ch-map { position: relative; overflow: hidden; touch-action: none; cursor: grab; background: #164e76; }
+.ch-map canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
+.ch-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
+.ch-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+.ch-zoom button { width: 44px; height: 44px; border-radius: 10px; border: 0; background: rgba(11, 34, 51, 0.86); color: #fff; font-size: 20px; cursor: pointer; }
+.ch-place { position: absolute; transform: translate(-50%, -50%); font-size: 12px; font-weight: 600; color: #17303f; pointer-events: none; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; }
+.ch-mound { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.ch-mound i { position: absolute; inset: 13px; border-radius: 50%; background: #fff; border: 4px solid #b8412f; }
+.ch-mound.is-on i { inset: 10px; background: #ffd36b; }
+.ch-mound span { position: absolute; left: 36px; top: 11px; padding: 2px 8px; border-radius: 6px; background: #b8412f; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ch-mound.is-left span { left: auto; right: 36px; }
+.ch-mound.is-call i { animation: ch-call 1.6s ease-out infinite; }
+@keyframes ch-call { from { box-shadow: 0 0 0 0 rgba(184, 65, 47, 0.8); } to { box-shadow: 0 0 0 22px rgba(184, 65, 47, 0); } }
+.ch-card { overflow-y: auto; padding: 18px 20px; font-size: 16px; line-height: 1.75; }
+.ch-card h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; outline: none; text-wrap: balance; }
+.ch-card p { margin: 0 0 10px; }
+.ch-card .sub { margin-left: 0; font-size: 13px; color: #b9cad3; }
+.ch-card .text-btn { min-height: 44px; }
+.ch-found { padding: 10px 14px; border-radius: 10px; background: #14364c; }
+.ch-found p { margin: 4px 0 0; }
+.ch-card .ch-found { margin-bottom: 10px; }
+.ch-sea { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.ch-sea input { flex: 1; min-width: 0; height: 44px; accent-color: #6fc3e6; }
+.ch-sea output { min-width: 58px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ch-steps { display: flex; gap: 6px; margin-bottom: 10px; }
+.ch-steps button { flex: 1; min-height: 44px; padding: 0 4px; border: 1px solid #3b6680; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.ch-steps button.is-on { background: #f2ede2; color: #0b2233; font-weight: 700; }
+.ch-steps .ch-play { flex: 0 0 44px; }
+.ch-town { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; }
+.ch-town select { flex: 1; min-width: 0; min-height: 44px; font-size: 16px; border-radius: 10px; padding: 0 10px; background: #14364c; color: inherit; border: 1px solid #3b6680; }
+.ch-bar { display: flex; gap: 2px; margin-bottom: 4px; border-radius: 8px; overflow: hidden; }
+.ch-bar span { flex: 1 1 0; min-width: 4px; min-height: 48px; padding: 4px 6px; color: #17241a; font-size: 12px; line-height: 1.6; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.ch-bar .is-hill { background: #b0aa8e; } .ch-bar .is-terrace { background: #ceba96; } .ch-bar .is-low { background: #96be7a; } .ch-bar .is-made { background: #e8a05c; }
+.ch-card .ch-warn { margin-top: 12px; padding: 8px 12px; border: 1px solid #3b6680; border-radius: 10px; font-size: 13px; line-height: 1.65; }
+.ch-card a { color: #a9dcf5; }
+.ch-nav { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+.ch-nav .is-next { background: #f2ede2; color: #0b2233; border-color: #f2ede2; font-weight: 700; }
+.ch-nav .text-btn:disabled { opacity: 0.35; }
+.ch-src { font-size: 13px; color: #b9cad3; }
+.ch-src summary { cursor: pointer; min-height: 32px; }
+.ch-src ul { padding-left: 1.2em; margin: 0 0 8px; }
+@media (max-width: 800px) {
+  .chapter-entry { right: 8px; bottom: 6px; padding: 0 12px; min-height: 36px; font-size: 12px; }
+  .chapter-entry small { display: inline; margin-right: 6px; }
+  .chapter { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .ch-head { padding: 6px 12px; }
+  .ch-head strong { font-size: 16px; }
+  .ch-card { max-height: 52dvh; padding: 12px 16px 4px; font-size: 15px; line-height: 1.65; }
+  .ch-card h2 { font-size: 19px; margin-bottom: 4px; }
+  .ch-nav { margin: 8px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ch-mound.is-call i { animation: none; } }

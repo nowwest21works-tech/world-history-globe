@@ -30,6 +30,7 @@ export function EventDetail({
   crossLinks = [],
   onCrossLink,
   onShowInOtherMode,
+  onOpenChapter,
 }: {
   event: HistoryEvent;
   onClose: () => void;
@@ -48,6 +49,8 @@ export function EventDetail({
   onCrossLink?: (id: string) => void;
   /** 世界と日本の両方の地図に出る共有イベントのとき：もう一方の地図で同じイベントを見る */
   onShowInOtherMode?: () => void;
+  /** 特集の章があるイベントのとき */
+  onOpenChapter?: () => void;
 }) {
   const cat = CATEGORIES[event.category];
   const range = rangeNote(event);
@@ -84,6 +87,11 @@ export function EventDetail({
       </dl>
       <h3 className="detail-summary-head">概要</h3>
       <p data-testid="detail-summary">{event.summary}</p>
+      {onOpenChapter && (
+        <button type="button" className="text-btn detail-chapter" onClick={onOpenChapter} data-testid="detail-chapter">
+          特集「波の音が届いた貝塚」を開く
+        </button>
+      )}
       <h3 data-testid="detail-note-head">歴史的な注記</h3>
       <p className="note">{event.historicalNote}</p>
       {onShowInOtherMode && (

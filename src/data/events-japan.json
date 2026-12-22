@@ -4660,5 +4660,46 @@
       "jp-satcho-alliance",
       "meiji-restoration"
     ]
+  },
+  {
+    "importance": 2,
+    "featured": true,
+    "verified": false,
+    "id": "jp-oguruwa",
+    "title": "大曲輪貝塚と縄文の海",
+    "category": "culture",
+    "start": {
+      "year": -3999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "end": {
+      "year": -999,
+      "uncertainty": {
+        "kind": "circa"
+      }
+    },
+    "location": {
+      "lat": 35.1222,
+      "lng": 136.9425,
+      "placeName": "大曲輪貝塚（名古屋市瑞穂区）",
+      "precision": "city"
+    },
+    "summary": "いまは海から離れた名古屋の瑞穂公園で、海や河口の貝を食べた人びとの貝塚が見つかった。約7,000年前に海が近くまで入りこみ、そのあとの岸辺に人が暮らしたことを伝えている。",
+    "historicalNote": "名古屋市は約6,000年前から約3,000年前ごろを中心とする貝塚と説明する。展示では縄文前期から中期の初めとされ、時期の幅は資料によって違う。昭和14年（1939）に見つかり、昭和16年（1941）に国の史跡になった。",
+    "sources": [
+      {
+        "title": "ウィキペディア日本語版「大曲輪貝塚」",
+        "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E6%9B%B2%E8%BC%AA%E8%B2%9D%E5%A1%9A",
+        "accessedAt": "2026-12-22"
+      },
+      {
+        "title": "ウィキペディア日本語版「縄文海進」",
+        "url": "https://ja.wikipedia.org/wiki/%E7%B8%84%E6%96%87%E6%B5%B7%E9%80%B2",
+        "accessedAt": "2026-12-22"
+      }
+    ],
+    "era": "縄文"
   }
 ]

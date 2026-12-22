@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AstroYear, EventCategory, HistoryEvent, Scope } from "@/types/event";
 import {
@@ -51,6 +52,9 @@ const EVENT_MAP = new Map<string, HistoryEvent>([
   ...CLIMATE_ONLY_EVENTS.map((e) => [e.id, e] as const),
 ]);
 const CLIMATE_QUERY = "climate=1";
+/** 特集の章を開けるイベント */
+const CHAPTER_EVENTS = new Set(["jp-oguruwa", "climate-jomon-transgression"]);
+const OguruwaChapter = dynamic(() => import("@/components/chapter/OguruwaChapter"), { ssr: false });
 const WORK_MAP = new Map(WORKS.map((w) => [w.id, w]));
 /** PC で詳細パネルが地図の右側を覆う幅（パネル 380px ＋ 余白） */
 const PANEL_INSET = 404;
@@ -80,6 +84,12 @@ export default function App() {
   // ── 気候と海面（世界の地球儀に重ねる） ──
   const [climate, setClimate] = useState(false);
   const [climateError, setClimateError] = useState(false);
+  const [chapter, setChapter] = useState(false);
+  const closeChapter = useCallback(() => setChapter(false), []);
+  const openChapter = useCallback(() => {
+    setPlaying(false);
+    setChapter(true);
+  }, []);
   const onClimateState = useCallback((s: "ready" | "error") => setClimateError(s === "error"), []);
   const scale = climate ? CLIMATE_SCALE : TIME_SCALES[mode];
   const scaleRef = useRef(scale);
@@ -381,6 +391,13 @@ export default function App() {
   useEffect(() => {
     // ?climate=1 … 気候と海面モード（?event= と組み合わせると、その出来事を開く）
     const params = new URLSearchParams(window.location.search);
+    // ?chapter=oguruwa … 特集の章を開く（閉じると日本地図）
+    if (params.get("chapter") === "oguruwa") {
+      setChapter(true);
+      setMode("japan");
+      setYear(-4999);
+      return;
+    }
     const climateEvent = CLIMATE_EVENTS.find((e) => e.id === params.get("event"));
     if (params.get("climate") === "1" || (climateEvent && isClimateOnly(climateEvent.id))) {
       openClimate();
@@ -595,6 +612,11 @@ export default function App() {
               insetRight={wide && (showTourPanel || showDetail) ? PANEL_INSET : 0}
             />
             <CategoryLegend enabled={enabled} onToggle={toggleCategory} showAll={showAll} onShowAll={setShowAll} />
+            {!tour && !selected && (
+              <button type="button" className="chapter-entry" onClick={openChapter} data-testid="chapter-open">
+                <small>特集 第1章</small>波の音が届いた貝塚
+              </button>
+            )}
           </>
         )}
         {!showGlobe && !showJapanMap && webgl !== null && (
@@ -634,6 +656,7 @@ export default function App() {
             activeWorkId={activeWorkId}
             onWorkToggle={toggleWork}
             scrollToWorksKey={scrollWorksKey}
+            onOpenChapter={CHAPTER_EVENTS.has(selected.id) ? openChapter : undefined}
           />
         )}
       </main>
@@ -673,6 +696,7 @@ export default function App() {
               : "地球画像：NASA Blue Marble（three-globe 同梱）。現代の国境線は表示していません。"}
         </p>
       </footer>
+      {chapter && <OguruwaChapter onClose={closeChapter} />}
       {tourMenuOpen && <TourMenu tours={TOURS} onStart={(t) => startTour(t)} onClose={() => setTourMenuOpen(false)} />}
       {worksMenuOpen && <WorksMenu works={WORKS} onStart={startWork} onClose={closeWorksMenu} />}
     </div>
